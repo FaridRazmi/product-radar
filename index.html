@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Radar MY | High-potential products, tracked from real marketplace data</title>
+<meta name="description" content="A live radar of high-potential products across TikTok Shop Malaysia and Shopee Malaysia, built from tracked marketplace data with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Direction: dark data-forward dashboard, single amber accent. Manrope for humanist readability in dense tables, JetBrains Mono only for figures. */
+  :root{
+    --ink:#0b0f14; --panel:#121821; --panel-2:#171f2a; --line:#232e3c;
+    --text:#e8edf4; --muted:#9aa8b8; --accent:#e8a33d; --accent-ink:#1a1206;
+    --up:#5ec26a; --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font-family:'Manrope',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  /* header */
+  header{border-bottom:1px solid var(--line);background:rgba(11,15,20,.92);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px;text-decoration:none;color:var(--text)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+  .nav-links a:hover{color:var(--text)}
+  .updated-pill{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:6px}
+
+  /* hero */
+  .hero{padding:72px 0 44px}
+  .hero h1{font-size:clamp(30px,5.5vw,50px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:17px;max-width:620px;margin-top:16px}
+  .hero-note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* stat strip */
+  .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:36px 0 0}
+  .strip div{background:var(--panel);padding:18px 20px}
+  .strip b{display:block;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--text)}
+  .strip span{font-size:12.5px;color:var(--muted)}
+
+  /* sections */
+  section{padding:56px 0 8px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .sec-head h2{font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .sec-head p{color:var(--muted);font-size:14px}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-family:'Manrope',sans-serif;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer;min-height:44px}
+  .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .filters button:hover{color:var(--text)}
+  .filters button[aria-pressed="true"]:hover{color:var(--accent-ink)}
+
+  /* table */
+  .table-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+  tbody td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--panel-2)}
+  .rk{font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:600}
+  .pname{font-weight:700;max-width:300px}
+  .plat{font-size:12px;color:var(--muted);white-space:nowrap}
+  .cat{font-size:12px;color:var(--muted);white-space:nowrap}
+  .proof{color:var(--muted);font-size:13px;max-width:300px}
+  .proof .fig{font-family:'JetBrains Mono',monospace;color:var(--text)}
+  .empty,.error,.loading{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px}
+  .error{color:#e07b7b}
+
+  /* mobile cards: table becomes stacked blocks under 760px */
+  @media(max-width:760px){
+    thead{display:none}
+    tbody td{display:block;padding:6px 16px;border-bottom:none}
+    tbody tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+    .pname{max-width:none}
+    .proof{max-width:none}
+    td::before{content:attr(data-th);display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+    .rk{float:right}
+    .plat,.cat{display:inline-block;margin-right:14px}
+  }
+
+  /* category signals */
+  .sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .sig{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .sig h3{font-size:15.5px;font-weight:700;margin-bottom:4px}
+  .sig .p{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);margin-bottom:10px}
+  .sig p:last-child{color:var(--muted);font-size:13.5px}
+
+  /* sources */
+  .src-list{display:flex;flex-direction:column;gap:10px;max-width:720px}
+  .src-list a{font-size:13.5px;color:var(--muted);text-decoration:none;display:flex;gap:10px}
+  .src-list a:hover{color:var(--text)}
+  .src-list li{list-style:none;display:flex}
+  .src-list span{color:var(--accent);font-family:'JetBrains Mono',monospace}
+  footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px}
+  .disclaimer{color:var(--muted);font-size:12.5px;max-width:720px;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Product Radar MY</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#radar">Radar</a>
+      <a href="#signals">Category signals</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <span class="updated-pill" id="updated">DATA ...</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>High-potential products, <em>tracked from real marketplace data</em></h1>
+      <p>What is actually selling on TikTok Shop Malaysia and Shopee Malaysia right now, pulled from affiliate sales rankings, marketplace trackers and weekly GMV reports. Every figure links to its source.</p>
+      <p class="hero-note">Built for my own affiliate sourcing. Figures are third-party estimates, not seller backend data.</p>
+      <div class="strip" id="strip"></div>
+    </div>
+
+    <section id="radar" aria-labelledby="radar-h">
+      <div class="sec-head">
+        <h2 id="radar-h">Product radar</h2>
+        <p id="count-label">Loading...</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by platform">
+        <button data-filter="all" aria-pressed="true">All platforms</button>
+        <button data-filter="TikTok Shop MY" aria-pressed="false">TikTok Shop MY</button>
+        <button data-filter="Shopee MY" aria-pressed="false">Shopee MY</button>
+        <button data-filter="Shopee multi-market" aria-pressed="false">Shopee multi-market</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Product</th><th scope="col">Platform</th><th scope="col">Category</th><th scope="col">Proof / figure</th></tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="5" class="loading">Loading radar data...</td></tr>
+          </tbody>
+        </table>
+        <div class="empty" id="empty" hidden>No tracked products match this platform filter yet. The next data refresh may add some.</div>
+        <div class="error" id="error" hidden>Data failed to load. Refresh the page or check data.json is served correctly.</div>
+      </div>
+    </section>
+
+    <section id="signals" aria-labelledby="signals-h">
+      <div class="sec-head">
+        <h2 id="signals-h">Category signals</h2>
+        <p>Where each platform's demand is heading</p>
+      </div>
+      <div class="sig-grid" id="sig-grid"></div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-h">
+      <div class="sec-head">
+        <h2 id="sources-h">Sources</h2>
+        <p>Every figure on this page comes from one of these</p>
+      </div>
+      <ul class="src-list" id="src-list"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="updated-pill" id="updated2">DATA ...</span>
+    <p class="disclaimer" id="disclaimer"></p>
+  </div>
+</footer>
+
+<script>
+const tbody = document.getElementById('tbody');
+const empty = document.getElementById('empty');
+const errorBox = document.getElementById('error');
+
+function fmtDate(iso){
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-MY', {day:'numeric', month:'short', year:'numeric'});
+}
+
+async function load(){
+  try{
+    const res = await fetch('data.json');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    render(data);
+  }catch(e){
+    tbody.innerHTML = '';
+    errorBox.hidden = false;
+  }
+}
+
+function render(data){
+  window.__radar = data;
+  const stamp = 'DATA: ' + fmtDate(data.updated);
+  document.getElementById('updated').textContent = stamp;
+  document.getElementById('updated2').textContent = stamp;
+  document.getElementById('disclaimer').textContent = data.disclaimer;
+
+  document.getElementById('strip').innerHTML = [
+    ['10', 'tracked products with source-backed figures'],
+    ['6', 'category signals across both platforms'],
+    ['5', 'independent data sources cited'],
+    ['MY', 'market focus: TikTok Shop + Shopee']
+  ].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+  document.getElementById('sig-grid').innerHTML = data.categories.map(c => `
+    <div class="sig">
+      <h3>${c.name}</h3>
+      <div class="p">${c.platform}</div>
+      <p>${c.signal}</p>
+    </div>`).join('');
+
+  document.getElementById('src-list').innerHTML = data.sources.map((s, i) => `
+    <li><a href="${s.url}" target="_blank" rel="noopener"><span>[${i+1}]</span> ${s.label}</a></li>`).join('');
+
+  document.getElementById('count-label').textContent = data.products.length + ' tracked products, updated ' + fmtDate(data.updated);
+  applyFilter('all');
+}
+
+function applyFilter(f){
+  const rows = (window.__radar ? window.__radar.products : []).filter(p => f === 'all' || p.platform === f);
+  if(!rows.length){
+    tbody.innerHTML = '';
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+  tbody.innerHTML = rows.map(p => `
+    <tr>
+      <td class="rk" data-th="Rank">${p.rank}</td>
+      <td class="pname" data-th="Product">${p.name}</td>
+      <td class="plat" data-th="Platform">${p.platform}</td>
+      <td class="cat" data-th="Category">${p.category} · ${p.price}</td>
+      <td class="proof" data-th="Proof">${p.proof}</td>
+    </tr>`).join('');
+}
+
+document.querySelectorAll('.filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    applyFilter(btn.dataset.filter);
+  });
+});
+
+load();
+</script>
+</body>
+</html>

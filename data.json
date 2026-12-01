@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-01",
+  "categories": [
+    {"name": "Skincare & Beauty", "platform": "TikTok Shop MY", "signal": "Dominant category. Top shop ANAS (Beauty) hit est. $13.7M-$16.8M weekly GMV (EchoTik, Aug 3-9 2026). Affordable bundles win."},
+    {"name": "Home & Living", "platform": "Shopee MY", "signal": "Led Shopee Malaysia GMV share in Q1 2026 (Statista). Storage & organization is the #1 multi-market Shopee category (Shopdora)."},
+    {"name": "Home Supplies", "platform": "TikTok Shop MY", "signal": "Disposable kitchen towels moved 25.9K orders in 7 days, RM3.96M lifetime GMV (FindNiche, Oct 2026)."},
+    {"name": "Electronics (portable audio)", "platform": "Shopee MY", "signal": "Malaysia's dominant Shopee category. LED-display earbuds avg 23,383 monthly sales at ~RM26 (Accio)."},
+    {"name": "Fashion (modest wear)", "platform": "Shopee MY", "signal": "Fashion is the largest single revenue block; modest wear (baju kurung, kurta) leads Shopee MY (Shopdora)."},
+    {"name": "Health & Wellness", "platform": "TikTok Shop", "signal": "Fast-growing, regulation-sensitive. Supplements open Shopee PH in-demand lists; wellness gummies top TikTok US bestsellers (TikTok Shop ranking)."}
+  ],
+  "products": [
+    {"rank": 1, "name": "Teashell Whitening Serum 5% Niacinamide & Alpha Arbutin 30ml", "platform": "TikTok Shop MY", "category": "Skincare", "price": "RM", "proof": "#1 by confirmed affiliate sales on Involve Asia MY dashboard (updated Jun 11, 2026)", "angle": "Before-after brightening content; whitening skincare dominates MY affiliate sales"},
+    {"rank": 2, "name": "Fereena GlutaSoap Glutathione + Niacinamide 10g", "platform": "TikTok Shop MY", "category": "Skincare", "price": "RM", "proof": "#2 by confirmed affiliate sales (Involve Asia MY, Jun 2026)", "angle": "Low-ticket demo product, lather on camera"},
+    {"rank": 3, "name": "Glad2Glow White Truffle Radiance Glow Serum Spray", "platform": "TikTok Shop MY", "category": "Skincare", "price": "RM", "proof": "Top-30 by affiliate sales (Involve Asia MY, Jun 2026)", "angle": "One-spray glass-skin hook, easy POV video"},
+    {"rank": 4, "name": "ANAS 6-piece lip set", "platform": "TikTok Shop MY", "category": "Beauty bundle", "price": "$13.6M-$16.7M est. weekly GMV", "proof": "EchoTik weekly ranking estimate, Aug 3-9 2026", "angle": "Affordable value bundles read instantly on camera"},
+    {"rank": 5, "name": "Disposable kitchen paper towels (80 sheets)", "platform": "TikTok Shop MY", "category": "Home supplies", "price": "RM13.48", "proof": "25.91K orders in 7 days, RM3.96M total GMV (FindNiche dataset 2026-10-01)", "angle": "Solves visible daily problem, mop-replacement demo"},
+    {"rank": 6, "name": "NELLE Via Pinky reed diffuser 100ml", "platform": "TikTok Shop MY", "category": "Home supplies", "price": "RM19.39", "proof": "239.19K units sold, RM4.64M GMV, 11.8K orders in 7 days (FindNiche, Oct 2026)", "angle": "Home scent storytelling, aesthetic room content"},
+    {"rank": 7, "name": "Non-slip 5-layer towel/pants hanger organizer", "platform": "TikTok Shop MY", "category": "Home supplies", "price": "RM0.99", "proof": "162.25K units sold, 13.46K orders in 7 days (FindNiche, Oct 2026)", "angle": "RM1 impulse ticket, space-saving demo"},
+    {"rank": 8, "name": "LED-display wireless earbuds", "platform": "Shopee MY", "category": "Electronics", "price": "~RM26", "proof": "Avg 23,383 monthly sales; category volume sits RM17-RM41 (Accio 2026)", "angle": "Malaysia is electronics-first on Shopee; impulse audio under RM150"},
+    {"rank": 9, "name": "Korean sheet masks", "platform": "Shopee MY", "category": "Skincare", "price": "RM", "proof": "52,947 monthly units (Accio October 2026 snapshot)", "angle": "Repeat-purchase beauty is the highest-frequency category"},
+    {"rank": 10, "name": "Mesh storage bags", "platform": "Shopee multi-market", "category": "Home storage", "price": "$1-$15 band", "proof": "1.3M+ units/month top seller; storage & organization is #1 across TH/MY/SG/ID/PH (Shopdora 2026)", "angle": "Stable demand, low seasonality, low returns"}
+  ],
+  "sources": [
+    {"label": "Involve Asia: 30 top-selling TikTok Shop affiliate products MY (Jun 11, 2026)", "url": "https://involve.asia/blog/top-selling-tiktok-shop-affiliate-products-malaysia/"},
+    {"label": "FindNiche: Top 100 Home Supplies TikTok MY (dataset 2026-10-01)", "url": "https://findniche.com/tiktok/trending-home-supplies-products-my"},
+    {"label": "EchoTik: TikTok Shop weekly report Aug 3-9 2026 (GMV estimates)", "url": "https://www.echotik.live/blog/tiktok-shop-weekly-report-august-3-9-2026"},
+    {"label": "Accio: Shopee MY top selling products 2026", "url": "https://accio.com/wow/business-shopee-malaysia-top-selling-products-2026.html"},
+    {"label": "Shopdora via Accio: Top product categories on Shopee 2026", "url": "https://accio.com/wow/business-top-product-shopee.html"}
+  ],
+  "disclaimer": "Sales and GMV figures are estimates from third-party trackers, not seller backend data. Some GMV ranges are model estimates."
+}
