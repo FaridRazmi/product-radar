@@ -29,3 +29,19 @@ jobs:
             git commit -m "Auto-refresh data.json $(date -u +%F)"
             git push
           fi
+      - name: Notify Telegram when products changed
+        if: ${{ hashFiles('changes.md') != '' }}
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, pathlib
+          text = pathlib.Path("changes.md").read_text()
+          token, chat = __import__("os").environ["TELEGRAM_BOT_TOKEN"], __import__("os").environ["TELEGRAM_CHAT_ID"]
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=json.dumps({"chat_id": chat, "text": text}).encode(),
+              headers={"Content-Type": "application/json"})
+          print(urllib.request.urlopen(req, timeout=30).read().decode()[:200])
+          PY
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

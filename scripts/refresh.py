@@ -53,9 +53,16 @@ def accio(url):
         stats.append({"sentence": s, "month": month.group(0) if month else None})
     return stats
 
+def product_sig(p):
+    """Stable signature that ignores the 'refreshed <date>' stamp."""
+    proof = re.sub(r"\s*\(.*?refreshed \d{4}-\d{2}-\d{2}\)", "", p.get("proof", ""))
+    return f'{p["rank"]}|{p["name"]}|{p.get("price","")}|{proof}'
+
+
 def main():
     data_path = ROOT / "data.json"
     data = json.loads(data_path.read_text())
+    old_sigs = {p["rank"]: product_sig(p) for p in data["products"]}
     today = datetime.date.today().isoformat()
     notes = []
     all_fresh = True
@@ -105,6 +112,22 @@ def main():
         data["updated"] = today
     data["disclaimer"] = "Semua entri dari sumber live bertarikh. Tiada data artikel statik."
     data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+    # Notify report: written ONLY when a product entry actually changed.
+    changed = [p for p in data["products"] if old_sigs.get(p["rank"]) != product_sig(p)]
+    report = ROOT / "changes.md"
+    if changed:
+        lines = [f"📦 Product trending berubah ({today}):", ""]
+        for p in changed:
+            lines.append(f'#{p["rank"]} {p["name"]} — {p.get("price","")}')
+            lines.append(f"   {p.get('proof','')}")
+        report.write_text("\n".join(lines) + "\n")
+        print(f"CHANGED {len(changed)} product(s)")
+    else:
+        if report.exists():
+            report.unlink()
+        print("CHANGED 0")
+
     print(f"updated={data['updated']} all_fresh={all_fresh}")
     for n in notes:
         print(" -", n)
