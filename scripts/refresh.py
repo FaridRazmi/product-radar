@@ -108,11 +108,14 @@ def main():
                 "angle": "Live trending home-supplies item on TikTok Shop MY",
             })
         # re-rank remaining products after position 7
-        rest = [p for p in data["products"] if not (5 <= p["rank"] <= 7)]
-        for p in rest:
-            if p["rank"] > 7:
-                p["rank"] = 7 + rest.index(p) + 1
-        data["products"] = [p for p in data["products"] if p["rank"] <= 4] + new_p + rest
+        rest = [p for p in data["products"] if p["rank"] > 7]
+        # dedupe by name (safety against earlier duplicate commits)
+        seen, top4 = set(), []
+        for p in data["products"]:
+            if p["rank"] <= 4 and p["name"] not in seen:
+                seen.add(p["name"])
+                top4.append(p)
+        data["products"] = top4 + new_p + rest
         for i, p in enumerate([p for p in data["products"] if p["rank"] > 4]):
             p["rank"] = 5 + i
         src = next((s for s in data["sources"] if "FindNiche" in s["label"]), None)
